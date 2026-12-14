@@ -55,10 +55,14 @@ export function ProductListing() {
   const visibleCount = visibleRows * columns;
   const visibleProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleProducts.length < filtered.length;
+  const rowsInList = columns > 0 ? Math.ceil(filtered.length / columns) : filtered.length;
+  // The last batch stays behind the button. Scrolling it into view must not
+  // remove the control before it can be seen.
+  const nextBatchFinishesList = visibleRows + ROWS_PER_BATCH >= rowsInList;
 
   useEffect(() => {
     const node = sentinelRef.current;
-    if (!node || !hasMore) return;
+    if (!node || !hasMore || nextBatchFinishesList) return;
 
     const observer = new IntersectionObserver((entries) => {
       const intersecting = entries.some((entry) => entry.isIntersecting);
@@ -73,7 +77,7 @@ export function ProductListing() {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasMore, visibleRows, columns, category]);
+  }, [hasMore, visibleRows, columns, category, nextBatchFinishesList]);
 
   function revealMore() {
     pauseUntilExit.current = true;

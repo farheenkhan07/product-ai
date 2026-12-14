@@ -30,7 +30,7 @@ To add another component type:
 3. Handle the new `type` in `src/components/rich/render-rich-slot.tsx`. The switch is exhaustive, so TypeScript will fail until that case exists.
 4. Add an entry to `richContentConfig`.
 
-“Continue loading products” is shown only while more matches remain. A category that already fits on the first page has nothing further to load, so the button is not shown.
+“Continue loading products” sits under the rows that follow the banner, and it stays there until it is clicked when that click would show the rest of the list. A category that already fits on the first page has nothing further to load, so the button is not shown.
 
 ## Data loading
 
