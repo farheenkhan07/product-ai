@@ -9,7 +9,7 @@ import type { RichSlot } from "@/components/rich/types";
 export function renderRichSlot(slot: RichSlot) {
   switch (slot.type) {
     case "promo-banner":
-      return <PromoBanner {...slot.props} afterRow={slot.afterRow} />;
+      return <PromoBanner {...slot.props} />;
     default: {
       const unknownType: never = slot.type;
       throw new Error(`Unknown rich content type: ${String(unknownType)}`);

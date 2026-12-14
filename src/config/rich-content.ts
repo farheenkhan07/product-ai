@@ -13,8 +13,8 @@ export const richContentConfig: readonly RichSlot[] = [
     type: "promo-banner",
     afterRow: 2,
     props: {
-      title: "Discover more products",
-      subtitle: "Full-width rich content component",
+      title: "More from the catalog",
+      subtitle: "Clothing, jewelry, and electronics, with a price and rating on every item.",
     },
   },
 ];

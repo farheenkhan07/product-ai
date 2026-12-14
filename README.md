@@ -21,7 +21,7 @@ Open the URL printed by the dev server. `npm run test` checks the grid composer.
 
 ## Rich content
 
-The banner is not hardcoded in the grid. [`src/config/rich-content.ts`](src/config/rich-content.ts) lists slots. Change `afterRow` to move the banner. [`src/lib/compose-grid.ts`](src/lib/compose-grid.ts) only knows that a slot has an id and a row. It never imports the banner.
+The banner is not hardcoded in the grid. [`src/config/rich-content.ts`](src/config/rich-content.ts) lists slots. Change `afterRow` to move the banner. [`src/lib/compose-grid.ts`](src/lib/compose-grid.ts) only knows that a slot has an id and a row. It never imports the banner. The words on the banner are shopper-facing copy from that config. The assignment diagram’s labels, such as “full-width rich content component” and “configured to appear after product row 2,” describe the requirement. They are not shown in the UI.
 
 To add another component type:
 
