@@ -91,19 +91,6 @@ export function ProductListing() {
         onChange={applyCategory}
       />
 
-      {catalog?.source === "snapshot" && status === "ready" ? (
-        <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
-          The live Fake Store API did not respond, so this page is showing the saved copy of that catalog.{" "}
-          <button
-            type="button"
-            onClick={() => void load()}
-            className="font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800"
-          >
-            Retry
-          </button>
-        </p>
-      ) : null}
-
       {status === "loading" ? <LoadingState columns={columns} /> : null}
       {status === "error" ? <ErrorState message={errorMessage} onRetry={() => void load()} /> : null}
 

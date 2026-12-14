@@ -17,7 +17,7 @@ Open the URL printed by the dev server. `npm run test` checks the grid composer.
 - Each tile shows the image, title, price, star rating, and an Add to Cart button. The button confirms the click on that tile only. There is no cart, and nothing is stored.
 - Category filter, including All categories and Clear filter. Changing it resets the scroll window and does not reload the document.
 - Infinite scroll reveals two more rows at a time, from a sentinel button that also works with the keyboard. Products are deduplicated by id before they are shown, and loading stops when every match is visible.
-- Loading, empty, and error states. The browser asks this app for `/api/catalog`. That route reads the live Fake Store API and, if the response is not JSON, returns a saved copy of the same 20-product catalog. The page says when the copy is in use and offers a retry.
+- Loading, empty, and error states. The browser asks this app for `/api/catalog`. That route reads the live Fake Store API and, if the response is not JSON, returns a saved copy of the same 20-product catalog. The shopper still sees the catalog; the fallback is not shown as an error.
 
 ## Rich content
 
@@ -36,7 +36,7 @@ A short filtered list may not fill the configured row. Once every matching produ
 
 Fake Store returns the whole catalog in one response and has no cursor. The page requests `/products` and `/products/categories` once, drops duplicate ids, then reveals that list in row batches. Asking the API for a larger `limit` on every scroll would refetch products the page already has. Deduplication stays at that boundary so a future paged source can append safely.
 
-`src/data/products.json` is a saved copy of the Fake Store catalog. It is used only when the live API does not return JSON. The page says so when that happens.
+`src/data/products.json` is a saved copy of the Fake Store catalog. It is used only when the live API does not return JSON. The listing does not show a warning in that case, because the products are the same catalog.
 
 Each product still stores the Fake Store image URL. While the live catalog is in use, tiles request that URL. While the saved catalog is in use, tiles skip that host, because it is the same one that just failed, and request the same file from the public image CDN. A local placeholder is the last resort.
 
