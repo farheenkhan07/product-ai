@@ -19,6 +19,7 @@ export function ProductListing() {
   const [visibleRows, setVisibleRows] = useState(INITIAL_VISIBLE_ROWS);
   const sentinelRef = useRef<HTMLButtonElement>(null);
   const requestId = useRef(0);
+  const pauseUntilExit = useRef(false);
 
   const load = useCallback(async () => {
     const id = requestId.current + 1;
@@ -59,20 +60,28 @@ export function ProductListing() {
     const node = sentinelRef.current;
     if (!node || !hasMore) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisibleRows((rows) => rows + ROWS_PER_BATCH);
-        }
-      },
-      { rootMargin: "0px" },
-    );
+    const observer = new IntersectionObserver((entries) => {
+      const intersecting = entries.some((entry) => entry.isIntersecting);
+      if (!intersecting) {
+        pauseUntilExit.current = false;
+        return;
+      }
+      if (pauseUntilExit.current) return;
+      pauseUntilExit.current = true;
+      setVisibleRows((rows) => rows + ROWS_PER_BATCH);
+    });
 
     observer.observe(node);
     return () => observer.disconnect();
   }, [hasMore, visibleRows, columns, category]);
 
+  function revealMore() {
+    pauseUntilExit.current = true;
+    setVisibleRows((rows) => rows + ROWS_PER_BATCH);
+  }
+
   function applyCategory(next: string) {
+    pauseUntilExit.current = false;
     setCategory(next);
     setVisibleRows(INITIAL_VISIBLE_ROWS);
   }
@@ -105,21 +114,18 @@ export function ProductListing() {
             products={visibleProducts}
             columns={columns}
             slots={richContentConfig}
-            listExhausted={!hasMore}
             preferMirror={catalog?.source === "snapshot"}
           />
           {hasMore ? (
             <button
               ref={sentinelRef}
               type="button"
-              onClick={() => setVisibleRows((rows) => rows + ROWS_PER_BATCH)}
+              onClick={revealMore}
               className="mx-auto text-sm font-medium text-slate-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600"
             >
               ↓ Continue loading products ↓
             </button>
-          ) : (
-            <p className="text-center text-sm text-slate-500">All matching products are displayed.</p>
-          )}
+          ) : null}
         </>
       ) : null}
     </div>

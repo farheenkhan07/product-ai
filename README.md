@@ -21,7 +21,7 @@ Open the URL printed by the dev server. `npm run test` checks the grid composer.
 
 ## Rich content
 
-The banner is not hardcoded in the grid. [`src/config/rich-content.ts`](src/config/rich-content.ts) lists slots. Change `afterRow` to move the banner. [`src/lib/compose-grid.ts`](src/lib/compose-grid.ts) only knows that a slot has an id and a row. It never imports the banner. The words on the banner are shopper-facing copy from that config. The assignment diagram’s labels, such as “full-width rich content component” and “configured to appear after product row 2,” describe the requirement. They are not shown in the UI.
+The banner is not hardcoded in the grid. [`src/config/rich-content.ts`](src/config/rich-content.ts) lists slots. Change `afterRow` to move the banner. [`src/lib/compose-grid.ts`](src/lib/compose-grid.ts) only knows that a slot has an id and a row. It never imports the banner. The banner heading is “Discover more products.” The diagram’s other lines, “full-width rich content component” and “configured to appear after product row 2,” describe the requirement. They are not shown. The banner is omitted when the list never completes that row, such as a short category on a wide screen.
 
 To add another component type:
 
@@ -30,7 +30,7 @@ To add another component type:
 3. Handle the new `type` in `src/components/rich/render-rich-slot.tsx`. The switch is exhaustive, so TypeScript will fail until that case exists.
 4. Add an entry to `richContentConfig`.
 
-A short filtered list may not fill the configured row. Once every matching product is visible, any slot that never got a complete row is placed after the last product, so the component still appears.
+“Continue loading products” is shown only while more matches remain. A category that already fits on the first page has nothing further to load, so the button is not shown.
 
 ## Data loading
 

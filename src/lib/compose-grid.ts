@@ -14,15 +14,6 @@ export type GridEntry<T, S extends SlotPlacement> =
   | { kind: "product"; product: T }
   | { kind: "rich"; slot: S };
 
-export type ComposeOptions = {
-  /**
-   * True when every matching product is included in `products`.
-   * Slots whose row was never completed are then appended, so a short
-   * filtered list still shows configured content.
-   */
-  listExhausted?: boolean;
-};
-
 export function uniqueById<T extends { id: number }>(items: readonly T[]): T[] {
   const seen = new Set<number>();
   const unique: T[] = [];
@@ -53,7 +44,6 @@ export function composeProductGrid<T, S extends SlotPlacement>(
   products: readonly T[],
   columns: number,
   slots: readonly S[],
-  options: ComposeOptions = {},
 ): GridEntry<T, S>[] {
   const width = Number.isInteger(columns) && columns > 0 ? columns : 1;
   const pending = slotsByRow(slots);
@@ -74,15 +64,6 @@ export function composeProductGrid<T, S extends SlotPlacement>(
     }
     pending.delete(row);
   });
-
-  if (options.listExhausted && pending.size > 0) {
-    const remaining = [...pending.entries()].sort(([rowA], [rowB]) => rowA - rowB);
-    for (const [, rowSlots] of remaining) {
-      for (const slot of rowSlots) {
-        entries.push({ kind: "rich", slot });
-      }
-    }
-  }
 
   return entries;
 }

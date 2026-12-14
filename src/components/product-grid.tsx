@@ -8,12 +8,11 @@ type ProductGridProps = {
   products: Product[];
   columns: number;
   slots: readonly RichSlot[];
-  listExhausted: boolean;
   preferMirror?: boolean;
 };
 
-export function ProductGrid({ products, columns, slots, listExhausted, preferMirror = false }: ProductGridProps) {
-  const entries = composeProductGrid(products, columns, slots, { listExhausted });
+export function ProductGrid({ products, columns, slots, preferMirror = false }: ProductGridProps) {
+  const entries = composeProductGrid(products, columns, slots);
 
   return (
     <div
